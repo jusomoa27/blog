@@ -1,46 +1,127 @@
+
 content:
   - name: posts
     label: Posts
     type: collection
     path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+
+    view:
+      fields:
+        - title
+        - description
+        - date
+        - author
+        - categories
+        - tags
+      sort:
+        - date
+      default:
+        sort: date
+        order: desc
+
     fields:
       - name: title
+        label: SEO 제목
         type: string
+        required: true
+
       - name: description
+        label: 메타 설명
         type: text
+        required: true
+
       - name: author
+        label: 작성자
         type: string
+
       - name: date
+        label: 게시일
         type: date
+        options:
+          time: true
+
+      - name: last_modified_at
+        label: 최종 수정일
+        type: date
+        options:
+          time: true
+
       - name: categories
+        label: 카테고리
         type: string
         list: true
+
       - name: tags
+        label: 태그 및 SEO 키워드
         type: string
         list: true
+
+      - name: keywords
+        label: 추가 SEO 키워드
+        type: string
+        list: true
+
       - name: pin
+        label: 상단 고정
         type: boolean
+
+      - name: toc
+        label: 목차 표시
+        type: boolean
+
+      - name: comments
+        label: 댓글 허용
+        type: boolean
+
       - name: math
+        label: 수식 사용
         type: boolean
+
       - name: mermaid
+        label: Mermaid 사용
         type: boolean
+
+      - name: canonical_url
+        label: 표준 URL
+        type: string
+
+      - name: sitemap
+        label: 사이트맵 포함
+        type: boolean
+
+      - name: robots
+        label: 검색엔진 색인 설정
+        type: string
+
       - name: image
+        label: 대표 이미지
         type: object
         fields:
           - name: path
+            label: 이미지 경로
             type: image
+
           - name: lqip
+            label: 이미지 미리보기
             type: string
+
           - name: alt
+            label: 이미지 대체 텍스트
             type: string
+
       - name: media_subpath
+        label: 미디어 경로
         type: string
+
       - name: body
+        label: 게시글 본문
         type: rich-text
         options:
           preserve:
             - start: "{%"
               end: "%}"
+
   - name: about-tab
     label: About tab
     type: file
@@ -52,6 +133,7 @@ content:
         type: number
       - name: body
         type: rich-text
+
   - name: categories-tab
     label: Categories tab
     type: file
@@ -65,6 +147,7 @@ content:
         type: number
       - name: body
         type: rich-text
+
   - name: tags-tab
     label: Tags tab
     type: file
