@@ -1,7 +1,8 @@
+
 export default {
   extends: ['@commitlint/config-conventional'],
   ignores: [
-    // Preserve existing history and ignore GitHub web-editor default commit subjects.
+    // GitHub 웹 편집기 기본 커밋 메시지 제외
     (message) => {
       const subject = message.split('\n')[0].trim();
 
@@ -11,5 +12,11 @@ export default {
         'Update .pages.yml (via Pages CMS)',
       ].includes(subject) || /^(Update|Create|Delete|Upload|Add|Rename) .+/.test(subject);
     },
+
+    // Dependabot 자동 의존성 업데이트 커밋 제외
+    (message) =>
+      /^build\(deps(?:-dev)?\): bump the .+ group across \d+ director(?:y|ies)/.test(
+        message.split('\n')[0].trim()
+      ),
   ],
 };
