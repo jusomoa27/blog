@@ -1,0 +1,80 @@
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: author
+        type: string
+      - name: date
+        type: date
+      - name: categories
+        type: string
+        list: true
+      - name: tags
+        type: string
+        list: true
+      - name: pin
+        type: boolean
+      - name: math
+        type: boolean
+      - name: mermaid
+        type: boolean
+      - name: image
+        type: object
+        fields:
+          - name: path
+            type: image
+          - name: lqip
+            type: string
+          - name: alt
+            type: string
+      - name: media_subpath
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          preserve:
+            - start: "{%"
+              end: "%}"
+  - name: about-tab
+    label: About tab
+    type: file
+    path: _tabs/about.md
+    fields:
+      - name: icon
+        type: string
+      - name: order
+        type: number
+      - name: body
+        type: rich-text
+  - name: categories-tab
+    label: Categories tab
+    type: file
+    path: _tabs/categories.md
+    fields:
+      - name: layout
+        type: string
+      - name: icon
+        type: string
+      - name: order
+        type: number
+      - name: body
+        type: rich-text
+  - name: tags-tab
+    label: Tags tab
+    type: file
+    path: _tabs/tags.md
+    fields:
+      - name: layout
+        type: string
+      - name: icon
+        type: string
+      - name: order
+        type: number
+      - name: body
+        type: rich-text
