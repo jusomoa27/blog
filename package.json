@@ -25,10 +25,11 @@
     "test": "npm run lint:js && npm run lint:scss",
     "prepare": "husky"
   },
-  "dependencies": {
-    "@popperjs/core": "^2.11.8",
-    "bootstrap": "^5.3.8"
-  },
+"dependencies": {
+  "@popperjs/core": "...",
+  "bootstrap": "...",
+  "openai": "^5.20.0"
+}},
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@babel/plugin-transform-class-properties": "^7.28.6",
