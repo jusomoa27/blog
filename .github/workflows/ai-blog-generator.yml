@@ -1,2 +1,56 @@
-- name: Install dependencies
-  run: npm install
+name: AI Blog Post Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      keyword:
+        description: '블로그 메인 키워드'
+        required: true
+        type: string
+      supplementary_keywords:
+        description: '보조 키워드 (쉼표로 구분)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate-post:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate AI blog post
+        run: node scripts/generate-post.mjs
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          POST_KEYWORD: ${{ inputs.keyword }}
+          SUPPLEMENTARY_KEYWORDS: ${{ inputs.supplementary_keywords }}
+          OPENAI_MODEL: gpt-6.2-sol
+          POST_AUTHOR: 주소월드
+          POST_CATEGORIES: 정보
+
+      - name: Commit generated post
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts/
+          if git diff --cached --quiet; then
+            echo "생성된 게시글이 없습니다."
+            exit 1
+          fi
+          git commit -m "docs: add AI-generated blog post"
+          git push origin master
