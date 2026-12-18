@@ -1,8 +1,31 @@
-
 {
   "keywords": [
-    {"keyword": "주소모음 사이트", "supplementary_keywords": ["최신 주소", "주소모음 추천"], "category": "정보", "status": "pending"},
-    {"keyword": "티비위키 바로가기", "supplementary_keywords": ["티비위키 최신 주소", "무료 스트리밍"], "category": "정보", "status": "pending"},
-    {"keyword": "무료 축구 중계", "supplementary_keywords": ["해외축구 중계", "축구 생중계"], "category": "스포츠", "status": "pending"}
+    {
+      "keyword": "주소모음 사이트",
+      "supplementary_keywords": [
+        "최신 주소",
+        "주소모음 추천"
+      ],
+      "category": "정보",
+      "status": "completed"
+    },
+    {
+      "keyword": "티비위키 바로가기",
+      "supplementary_keywords": [
+        "티비위키 최신 주소",
+        "무료 스트리밍"
+      ],
+      "category": "정보",
+      "status": "pending"
+    },
+    {
+      "keyword": "무료 축구 중계",
+      "supplementary_keywords": [
+        "해외축구 중계",
+        "축구 생중계"
+      ],
+      "category": "스포츠",
+      "status": "pending"
+    }
   ]
 }
