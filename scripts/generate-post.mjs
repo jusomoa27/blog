@@ -8,8 +8,32 @@ import path from 'node:path';
 // ─────────────────────────────────────────────
 
 const apiKey = process.env.OPENAI_API_KEY;
-const keyword = process.env.POST_KEYWORD?.trim();
-const supplementaryKeywords = process.env.SUPPLEMENTARY_KEYWORDS?.trim() || '';
+
+const KEYWORDS_PATH = path.join(process.cwd(), 'keywords.json');
+
+if (!apiKey) {
+  throw new Error('OPENAI_API_KEY가 설정되지 않았습니다.');
+}
+
+const keywordData = JSON.parse(
+  await fs.readFile(KEYWORDS_PATH, 'utf8')
+);
+
+const selectedKeyword = keywordData.keywords.find(
+  (item) => item.status === 'pending'
+);
+
+if (!selectedKeyword) {
+  throw new Error('생성할 pending 키워드가 없습니다.');
+}
+
+const keyword = selectedKeyword.keyword.trim();
+
+const supplementaryKeywords = (
+  selectedKeyword.supplementary_keywords || []
+).join(', ');
+
+console.log(`선택된 키워드: ${keyword}`);
 
 if (!apiKey) {
   throw new Error('OPENAI_API_KEY가 설정되지 않았습니다.');
