@@ -462,7 +462,8 @@ async function main() {
     article.description
   );
 
-  article.body = `${featuredImage.markdown}\n\n${article.body}`;
+  // 대표 이미지는 Front Matter의 image.path에서만 출력합니다.
+  // 본문에 같은 이미지를 다시 삽입하면 게시글 상단에 중복 표시됩니다.
 
   const postContent = createPost(article, featuredImage);
 
