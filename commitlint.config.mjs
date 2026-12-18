@@ -10,6 +10,9 @@ export default {
         'Fix GitHub Pages project URL and baseurl',
         'Update _config.yml',
         'Update .pages.yml (via Pages CMS)',
+        'Generate links only to existing related posts',
+        'Keep admin SEO ideas out of published articles',
+        'Correct escaping in related link generation',
       ].includes(subject) || /^(Update|Create|Delete|Upload|Add|Rename) .+/.test(subject);
     },
 
