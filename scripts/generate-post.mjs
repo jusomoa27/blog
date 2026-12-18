@@ -253,6 +253,7 @@ function createPost(data) {
     `date: ${today} 00:00:00 +0900`,
     `categories:${yamlArray(categories)}`,
     `tags:${yamlArray(tags)}`,
+    'sitemap: true',
     '---',
   ].join('\n');
 
