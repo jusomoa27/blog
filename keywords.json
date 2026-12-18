@@ -1,31 +1,76 @@
-{
-  "keywords": [
-    {
-      "keyword": "주소모음 사이트",
-      "supplementary_keywords": [
-        "최신 주소",
-        "주소모음 추천"
-      ],
-      "category": "정보",
-      "status": "completed"
-    },
-    {
-      "keyword": "티비위키 바로가기",
-      "supplementary_keywords": [
-        "티비위키 최신 주소",
-        "무료 스트리밍"
-      ],
-      "category": "정보",
-      "status": "completed"
-    },
-    {
-      "keyword": "무료 축구 중계",
-      "supplementary_keywords": [
-        "해외축구 중계",
-        "축구 생중계"
-      ],
-      "category": "스포츠",
-      "status": "completed"
-    }
-  ]
-}
+
+[
+  {"keyword":"주소모아 이용 방법과 주요 기능 및 카테고리별 웹사이트 활용 가이드","slug":"jusomoa-service-guide","category":"주소모음"},
+  {"keyword":"티비몬 대신 이용할 수 있는 합법적인 영화·드라마 스트리밍 서비스","slug":"tvmon-legal-alternatives","category":"영상 정보"},
+  {"keyword":"툰코 관련 웹툰 정보와 정식 만화 플랫폼 이용 가이드","slug":"toonkor-service-guide","category":"웹툰 정보"},
+  {"keyword":"티비룸 관련 영상 플랫폼 정보와 안전한 온라인 서비스 이용 방법","slug":"tvroom-service-guide","category":"영상 정보"},
+  {"keyword":"tvmon 관련 온라인 영상 플랫폼 정보와 합법적인 대체 서비스","slug":"tvmon-platform-guide","category":"영상 정보"},
+  {"keyword":"축구·야구·농구 종목별 공식 스포츠 중계 플랫폼 알아보기","slug":"official-sports-platforms","category":"스포츠"},
+  {"keyword":"링크모음 사이트 추천 기준과 분야별 유용한 웹사이트 활용 방법","slug":"link-collection-guide","category":"링크모음"},
+  {"keyword":"티비위키 관련 서비스 정보와 공식 영상 플랫폼 확인 가이드","slug":"tvwiki-service-guide","category":"영상 정보"},
+  {"keyword":"마나토끼 관련 만화 저작권 문제와 합법적인 웹툰 서비스 안내","slug":"manatoki-copyright-guide","category":"웹툰 정보"},
+  {"keyword":"무료 스포츠 중계 모바일 시청 시 화질과 데이터 설정 방법","slug":"free-sports-mobile-guide","category":"스포츠"},
+  {"keyword":"주소모음 사이트에서 피싱 링크를 구별하는 방법과 보안 체크리스트","slug":"address-link-security","category":"디지털 안전"},
+  {"keyword":"온라인 콘텐츠 이용 시 개인정보 유출을 예방하는 브라우저 보안 설정","slug":"browser-privacy-security","category":"디지털 안전"},
+  {"keyword":"주소월드 서비스 특징과 카테고리별 사이트 탐색 및 이용 방법","slug":"jusoworld-service-guide","category":"주소모음"},
+  {"keyword":"뉴토끼 관련 웹툰 저작권 문제와 정식 플랫폼 이용 방법","slug":"newtoki-copyright-guide","category":"웹툰 정보"},
+  {"keyword":"밤포탈 관련 온라인 포털 정보와 지역별 야간 문화 및 여가 정보","slug":"bamportal-service-guide","category":"사이트 정보"},
+  {"keyword":"tvhot 관련 온라인 영상 서비스 정보와 저작권 및 보안 문제","slug":"tvhot-copyright-guide","category":"영상 정보"},
+  {"keyword":"티비착 관련 사이트 정보와 안전한 온라인 영상 서비스 확인 방법","slug":"tvchak-service-guide","category":"영상 정보"},
+  {"keyword":"주소모음 사이트 선택 기준과 안전한 링크 확인 방법","slug":"address-collection-guide","category":"주소모음"},
+  {"keyword":"블랙툰 관련 웹툰 저작권과 안전한 온라인 콘텐츠 이용 가이드","slug":"blacktoon-copyright-guide","category":"웹툰 정보"},
+  {"keyword":"tv착 관련 온라인 영상 서비스 정보와 가짜 주소 구별 방법","slug":"tvchak-security-guide","category":"영상 정보"},
+  {"keyword":"웹사이트 주소 변경과 접속 오류가 발생하는 주요 원인 및 확인 방법","slug":"website-address-troubleshooting","category":"인터넷 정보"},
+  {"keyword":"주소랜드 서비스 특징과 웹사이트 카테고리별 활용 방법","slug":"jusoland-service-guide","category":"주소모음"},
+  {"keyword":"뉴토끼 주소 검색 시 주의할 비공식 사이트와 합법적인 웹툰 플랫폼","slug":"newtoki-address-guide","category":"웹툰 정보"},
+  {"keyword":"무료 스포츠 중계 합법적으로 시청하는 방법과 공식 플랫폼 안내","slug":"free-sports-streaming-guide","category":"스포츠"},
+  {"keyword":"피싱 사이트와 가짜 도메인을 구별하는 실전 보안 점검 방법","slug":"phishing-domain-check","category":"디지털 안전"},
+  {"keyword":"주소나라에서 최신 웹사이트 정보를 확인하고 안전하게 이용하는 방법","slug":"jusonara-service-guide","category":"주소모음"},
+  {"keyword":"해피툰 웹툰 서비스 특징과 장르별 작품 검색 방법","slug":"happytoon-service-guide","category":"웹툰 정보"},
+  {"keyword":"티비핫 관련 온라인 영상 서비스 정보와 사이트 보안 확인 방법","slug":"tvhot-service-guide","category":"영상 정보"},
+  {"keyword":"온라인 링크를 안전하게 관리하는 북마크 정리와 개인정보 보호 방법","slug":"online-bookmark-security","category":"디지털 안전"},
+  {"keyword":"주소야 사이트 주요 기능과 원하는 웹사이트를 찾는 방법","slug":"jusoya-service-guide","category":"주소모음"},
+  {"keyword":"킹콩티비 관련 스포츠 영상 서비스와 중계 저작권 확인 가이드","slug":"kingkongtv-copyright-guide","category":"스포츠"},
+  {"keyword":"스포츠 무료 중계 해외 축구와 국내 스포츠 공식 플랫폼 비교","slug":"sports-free-streaming-guide","category":"스포츠"},
+  {"keyword":"온라인 콘텐츠의 합법적인 이용과 저작권 보호를 위한 기본 가이드","slug":"online-copyright-basics","category":"디지털 안전"},
+  {"keyword":"여기여 사이트 이용 방법과 유용한 웹사이트 검색 가이드","slug":"yeogiyeo-service-guide","category":"주소모음"},
+  {"keyword":"블랙툰 대신 이용할 수 있는 정식 웹툰 플랫폼 비교","slug":"blacktoon-legal-platforms","category":"웹툰 정보"},
+  {"keyword":"후후티비 관련 사이트 정보와 피싱 예방 및 합법적인 영상 서비스","slug":"hohootv-service-guide","category":"영상 정보"},
+  {"keyword":"안전한 인터넷 이용을 위한 광고 차단과 악성 팝업 예방 가이드","slug":"malicious-ad-prevention","category":"디지털 안전"},
+  {"keyword":"사이트모음으로 업무와 일상에 필요한 온라인 서비스 찾는 방법","slug":"site-collection-guide","category":"사이트모음"},
+  {"keyword":"툰코 2 검색 시 주의해야 할 도메인 사칭과 웹툰 저작권 문제","slug":"toonkor2-security-guide","category":"웹툰 정보"},
+  {"keyword":"토렌트큐큐 관련 P2P 파일 공유 기술과 저작권 및 보안 기준","slug":"torrentqq-p2p-guide","category":"디지털 안전"},
+  {"keyword":"웹사이트 이용 전 확인해야 할 보안 인증서와 개인정보 처리방침","slug":"website-trust-check","category":"디지털 안전"},
+  {"keyword":"링크천국 서비스 특징과 카테고리별 링크 활용 가이드","slug":"linkheaven-service-guide","category":"링크모음"},
+  {"keyword":"야동코리아 관련 온라인 성인 콘텐츠의 저작권과 법적 기준 알아보기","slug":"yadongkorea-legal-guide","category":"디지털 안전"},
+  {"keyword":"티비위키 주소 검색 시 주의할 가짜 도메인과 합법적인 영상 서비스","slug":"tvwiki-address-guide","category":"영상 정보"},
+  {"keyword":"모바일로 온라인 영상을 안전하게 시청하는 방법과 데이터 관리","slug":"mobile-streaming-guide","category":"모바일 정보"},
+  {"keyword":"보배링크 이용 방법과 분야별 웹사이트 검색 가이드","slug":"bobaelink-service-guide","category":"링크모음"},
+  {"keyword":"조아툰 관련 웹툰 정보와 정식 만화 플랫폼 확인 방법","slug":"joatoon-service-guide","category":"웹툰 정보"},
+  {"keyword":"티비핫 관련 온라인 영상 서비스 정보와 저작권 및 보안 문제","slug":"tvhot-copyright-guide","category":"영상 정보"},
+  {"keyword":"온라인 파일 공유 서비스 이용 시 저작권 침해를 피하는 방법","slug":"file-sharing-copyright","category":"디지털 안전"},
+  {"keyword":"주소랜드 서비스 특징과 웹사이트 카테고리별 활용 방법","slug":"jusoland-service-guide","category":"주소모음"},
+  {"keyword":"늑대닷컴 관련 사이트 정보와 온라인 콘텐츠 보안 확인 방법","slug":"wolf-com-security-guide","category":"사이트 정보"},
+  {"keyword":"티비착 새 주소 검색 시 주의해야 할 가짜 도메인과 피싱 위험","slug":"tvchak-new-address-guide","category":"영상 정보"},
+  {"keyword":"온라인 서비스의 회원가입과 구독 결제 전 확인해야 할 주의사항","slug":"online-subscription-guide","category":"인터넷 정보"},
+  {"keyword":"링크사이트 추천 기준과 개인정보 보호를 위한 안전한 이용 방법","slug":"linksite-guide","category":"링크모음"},
+  {"keyword":"다크걸 관련 사이트 정보와 온라인 콘텐츠 저작권 및 보안 기준","slug":"darkgirl-security-guide","category":"사이트 정보"},
+  {"keyword":"티비몬 서비스 정보와 온라인 영상 플랫폼 이용 시 확인 사항","slug":"tvmon-service-guide","category":"영상 정보"},
+  {"keyword":"검색 결과에 표시되는 가짜 웹사이트와 사칭 페이지 구별하는 방법","slug":"fake-website-detection","category":"디지털 안전"},
+  {"keyword":"주소월드 서비스 특징과 카테고리별 사이트 탐색 및 이용 방법","slug":"jusoworld-service-guide","category":"주소모음"},
+  {"keyword":"av탑걸 관련 성인 미디어 콘텐츠의 저작권과 연령 제한 알아보기","slug":"avtopgirl-legal-guide","category":"디지털 안전"},
+  {"keyword":"후후티비 관련 사이트 정보와 피싱 예방 및 합법적인 영상 서비스","slug":"hohootv-service-guide","category":"영상 정보"},
+  {"keyword":"웹사이트 링크를 공유하기 전 확인해야 할 개인정보와 보안 사항","slug":"safe-link-sharing","category":"디지털 안전"},
+  {"keyword":"주소모아 최신 링크 검색 방법과 안전한 웹사이트 확인 기준","slug":"jusomoa-link-security","category":"주소모음"},
+  {"keyword":"조개모아 사이트 이용 방법과 링크 관리 및 개인정보 보호 가이드","slug":"jogaemoa-service-guide","category":"사이트 정보"},
+  {"keyword":"티비룸 관련 영상 플랫폼 정보와 안전한 온라인 서비스 이용 방법","slug":"tvroom-service-guide","category":"영상 정보"},
+  {"keyword":"온라인 플랫폼의 공식 고객센터와 공지사항을 확인하는 방법","slug":"official-platform-check","category":"인터넷 정보"},
+  {"keyword":"링크모음 페이지 효율적으로 관리하는 방법과 피싱 링크 예방법","slug":"link-collection-management","category":"링크모음"},
+  {"keyword":"missav 관련 온라인 콘텐츠의 저작권과 개인정보 보호 가이드","slug":"missav-security-guide","category":"디지털 안전"},
+  {"keyword":"tvwiki 관련 온라인 영상 서비스 정보와 합법적인 플랫폼 비교","slug":"tvwiki-platform-guide","category":"영상 정보"},
+  {"keyword":"무료 온라인 서비스 이용 시 숨겨진 결제와 개인정보 수집 확인 방법","slug":"free-service-privacy-check","category":"디지털 안전"},
+  {"keyword":"주소나라에서 최신 웹사이트 정보를 확인하고 안전하게 이용하는 방법","slug":"jusonara-service-guide","category":"주소모음"},
+  {"keyword":"야동공장 관련 사이트의 악성 광고와 개인정보 유출 예방 방법","slug":"yadongfactory-security","category":"디지털 안전"},
+  {"keyword":"티비착 대신 이용할 수 있는 합법적인 무료 영상 플랫폼 비교","slug":"tvchak-legal-platforms","category":"영상 정보"},
+  {"keyword":"누누티비 주소 관련 검색 정보와 공식 영상 서비스 확인 방법","slug":"noonoo-address-guide","category":"영상 정보"}
+]
