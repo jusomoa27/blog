@@ -1,0 +1,99 @@
+{
+  "websites": [
+    {
+      "name": "뉴토끼",
+      "url": "https://www.newtoki.work/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "웹툰",
+        "만화",
+        "콘텐츠 정보"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    },
+    {
+      "name": "주소모아",
+      "url": "https://jusomoaurl.org/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "주소모음",
+        "사이트 링크",
+        "웹사이트 탐색"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    },
+    {
+      "name": "조개모아",
+      "url": "https://jogaemoaurl.com/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "사이트 정보",
+        "주소모음"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    },
+    {
+      "name": "툰코",
+      "url": "https://toonkorurl.org/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "웹툰",
+        "만화",
+        "콘텐츠 정보"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    },
+    {
+      "name": "주소월드",
+      "url": "http://jusoworldurl.com/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "주소모음",
+        "사이트 링크",
+        "웹사이트 탐색"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    },
+    {
+      "name": "밍키넷",
+      "url": "https://www.mingkyneturl.com/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "웹사이트 정보",
+        "사이트 탐색"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    },
+    {
+      "name": "다크걸",
+      "url": "https://www.darkgirlurl.com/",
+      "description": "사용자가 직접 운영한다고 확인한 웹사이트. 세부 서비스 설명은 사이트에서 확인한 내용만 활용.",
+      "topics": [
+        "웹사이트 정보",
+        "사이트 탐색"
+      ],
+      "use_when_relevant": true,
+      "link_in_article": true,
+      "role": "user_owned_site"
+    }
+  ],
+  "usage_rules": [
+    "등록된 사이트는 사용자가 직접 운영한다고 확인한 자체 사이트로 취급한다.",
+    "주제와 직접 관련이 있을 때만 자연스럽게 소개하고 링크한다. 모든 글에 억지로 삽입하지 않는다.",
+    "자체 사이트 링크는 운영자 사이트 안내 또는 관련 서비스 소개로만 사용하며, 독립적인 제3자 출처나 공식기관의 근거처럼 표현하지 않는다.",
+    "사이트의 기능, 정책, 콘텐츠, 합법성, 이용 가능 여부 등은 실제 확인되지 않았다면 추측하거나 사실처럼 쓰지 않는다.",
+    "자체 사이트를 인용하는 문장과 사실 검증을 위한 공식 출처를 분리한다. 사실 검증 링크는 기존 공식 1차 출처 정책을 유지한다."
+  ]
+}
