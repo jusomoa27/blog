@@ -89,6 +89,7 @@ content:
       - name: sitemap
         label: 사이트맵 포함
         type: boolean
+        default: true
 
       - name: robots
         label: 검색엔진 색인 설정
