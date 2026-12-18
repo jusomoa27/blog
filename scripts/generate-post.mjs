@@ -33,12 +33,12 @@ const SITE_INFO_PATH = path.join(process.cwd(), 'site-info.json');
 const siteInfo = JSON.parse(await fs.readFile(SITE_INFO_PATH, 'utf8'));
 const ownedWebsiteHosts = (siteInfo.websites || [])
   .filter((site) => site.role === 'user_owned_site')
-  .map((site) => { try { return new URL(site.url).hostname.toLowerCase().replace(/^www\\./, ''); } catch { return null; } })
+  .map((site) => { try { return new URL(site.url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; } })
   .filter(Boolean);
 
 function isOwnedWebsiteUrl(rawUrl) {
   try {
-    const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\\./, '');
+    const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\./, '');
     return ownedWebsiteHosts.some((domain) => host === domain || host.endsWith('.' + domain));
   } catch { return false; }
 }
@@ -46,7 +46,7 @@ function isOwnedWebsiteUrl(rawUrl) {
 const ownedWebsiteContext = (siteInfo.websites || [])
   .filter((site) => site.use_when_relevant)
   .map((site) => `- ${site.name}: ${site.url} | 관련 주제: ${(site.topics || []).join(', ')} | 설명: ${site.description}`)
-  .join('\\n');
+  .join('\n');
 
 const supplementaryKeywords = (
   selectedKeyword.supplementary_keywords || []
