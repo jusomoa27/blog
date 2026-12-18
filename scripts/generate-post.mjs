@@ -215,7 +215,9 @@ ${prompt}
 2. 웹 검색을 사용해 최신 정보를 조사하고 사실을 검증하세요.
 3. 확인되지 않은 사실, 통계, 출처, URL을 만들어내지 마세요.
 4. 검색 결과를 그대로 복사하지 말고 독창적으로 재구성하세요.
-5. 최종 결과는 게시 가능한 Markdown 본문으로 작성하세요.
+5. 본문과 참고자료의 링크는 해당 사실을 직접 발표하거나 관리하는 정부기관, 공공기관, 법령 원문, 공식 서비스 운영사·개발사·리그·협회 등 공식 1차 웹사이트만 사용하세요. 개인 블로그, 커뮤니티, Reddit, Quora, 포럼, 주소모음 사이트, 제휴·홍보 페이지, 일반 언론 기사, 비공식 위키에는 링크하지 마세요.
+6. 공식 출처를 찾지 못한 주장은 링크를 붙이지 말고 검증 한계를 설명하거나 삭제하세요. URL을 추측하거나 만들어내지 마세요.
+7. 최종 결과는 게시 가능한 Markdown 본문으로 작성하세요.
 6. 첫 줄에는 글 제목을 H1 형식으로 작성하세요.
 7. 본문에는 적절한 H2, H3 제목과 목록을 활용하세요.
 8. 별도의 설명이나 작업 과정 없이 완성된 글만 출력하세요.
@@ -244,7 +246,7 @@ ${prompt}
 // 9. Jekyll Front Matter 생성
 // ─────────────────────────────────────────────
 
-function createPost(data) {
+function createPost(data, featuredImage) {
   const frontMatter = [
     '---',
     `title: ${yamlString(data.title)}`,
@@ -253,6 +255,9 @@ function createPost(data) {
     `date: ${today} 00:00:00 +0900`,
     `categories:${yamlArray(categories)}`,
     `tags:${yamlArray(tags)}`,
+    'image:',
+    `  path: ${yamlString(`/assets/img/posts/${featuredImage.filename}`)}`,
+    `  alt: ${yamlString(`${data.title} 대표 이미지`)}`,
     'sitemap: true',
     '---',
   ].join('\n');
@@ -354,7 +359,7 @@ async function main() {
 
   article.body = `${featuredImage.markdown}\n\n${article.body}`;
 
-  const postContent = createPost(article);
+  const postContent = createPost(article, featuredImage);
 
   await savePost(postContent, article.title);
 
