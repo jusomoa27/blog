@@ -90,20 +90,20 @@ const POSTS_DIR = path.join(ROOT_DIR, '_posts');
 const BASEURL = '/blog';
 async function findRelatedPosts() {
   const files = (await fs.readdir(POSTS_DIR)).filter((name) => name.endsWith('.md'));
-  const terms = new Set([keyword, ...supplementaryKeywords.split(','), ...categories].flatMap((v) => String(v).toLowerCase().split(/[^\\p{L}\\p{N}]+/u)).filter((v) => v.length >= 2));
+  const terms = new Set([keyword, ...supplementaryKeywords.split(','), ...categories].flatMap((v) => String(v).toLowerCase().split(/[^\p{L}\p{N}]+/u)).filter((v) => v.length >= 2));
   const candidates = [];
   for (const filename of files) {
     const raw = await fs.readFile(path.join(POSTS_DIR, filename), 'utf8');
-    const fm = raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/); if (!fm) continue;
-    const front = fm[1]; const title = (front.match(/^title:\\s*[\"']?(.+?)[\"']?\\s*$/m) || [])[1]; if (!title) continue;
-    const getList = (key) => { const section = front.match(new RegExp('^' + key + ':\\\\s*\\\\n((?:\\\\s+-.*\\\\n?)*)', 'm')); return section ? [...section[1].matchAll(/^\\s+-\\s+[\"']?(.+?)[\"']?\\s*$/gm)].map((m) => m[1].toLowerCase()) : []; };
+    const fm = raw.match(/^---\s*\n([\s\S]*?)\n---/); if (!fm) continue;
+    const front = fm[1]; const title = (front.match(/^title:\s*[\"']?(.+?)[\"']?\s*$/m) || [])[1]; if (!title) continue;
+    const getList = (key) => { const section = front.match(new RegExp('^' + key + ':\\s*\\n((?:\\s+-.*\\n?)*)', 'm')); return section ? [...section[1].matchAll(/^\s+-\s+[\"']?(.+?)[\"']?\s*$/gm)].map((m) => m[1].toLowerCase()) : []; };
     const tags = getList('tags'), cats = getList('categories');
-    const score = tags.reduce((n, tag) => n + (tag.split(/[^\\p{L}\\p{N}]+/u).some((w) => w.length >= 2 && terms.has(w)) ? 2 : 0), 0) + (cats.some((cat) => terms.has(cat)) ? 1 : 0);
-    if (score > 0) { const slug = filename.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').replace(/\\.md$/, ''); candidates.push({ title: title.replace(/^[\"']|[\"']$/g, ''), url: BASEURL + '/posts/' + slug + '/', score }); }
+    const score = tags.reduce((n, tag) => n + (tag.split(/[^\p{L}\p{N}]+/u).some((w) => w.length >= 2 && terms.has(w)) ? 2 : 0), 0) + (cats.some((cat) => terms.has(cat)) ? 1 : 0);
+    if (score > 0) { const slug = filename.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, ''); candidates.push({ title: title.replace(/^[\"']|[\"']$/g, ''), url: BASEURL + '/posts/' + slug + '/', score }); }
   }
   return candidates.sort((x, y) => y.score - x.score).slice(0, 3);
 }
-function appendRelatedLinks(markdown, posts) { if (!posts.length) return markdown; const links = posts.map((post) => '- [' + post.title + '](' + post.url + ')').join('\\n'); return markdown.trim() + '\\n\\n## 함께 읽으면 좋은 글\\n\\n' + links + '\\n'; }
+function appendRelatedLinks(markdown, posts) { if (!posts.length) return markdown; const links = posts.map((post) => '- [' + post.title + '](' + post.url + ')').join('\n'); return markdown.trim() + '\n\n## 함께 읽으면 좋은 글\n\n' + links + '\n'; }
 
 const today = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Seoul',
@@ -197,7 +197,7 @@ function removeEmbeddedImages(markdown) {
 }
 
 function removeAdminSeoSections(markdown) {
-  const pattern = /^#{1,3}\\s*(?:게시 관리자용 SEO 정보|SEO 메타 정보|SEO 정보|이미지 SEO 정보|관련 후속 콘텐츠 주제\\s*5개|내부 링크 전략)\\s*#*\\s*$/im;
+  const pattern = /^#{1,3}\s*(?:게시 관리자용 SEO 정보|SEO 메타 정보|SEO 정보|이미지 SEO 정보|관련 후속 콘텐츠 주제\s*5개|내부 링크 전략)\s*#*\s*$/im;
   const match = pattern.exec(markdown);
   return match ? markdown.slice(0, match.index).trim() : markdown;
 }
