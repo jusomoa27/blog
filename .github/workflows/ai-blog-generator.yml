@@ -2,6 +2,12 @@ name: AI Blog Post Generator
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *' # 매시간 확인하고 23시간 1분 경과 시 실행
+
+concurrency:
+  group: ai-blog-generator
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -17,26 +23,61 @@ jobs:
         with:
           ref: master
 
+      - name: Check 23-hour-1-minute interval
+        id: interval
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          marker=".github/last-ai-blog-run.txt"
+          now=$(date +%s)
+          if [ ! -f "$marker" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(cat "$marker")
+          if ! [[ "$last" =~ ^[0-9]+$ ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          elapsed=$((now - last))
+          if [ "$elapsed" -ge 82860 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "아직 23시간 1분이 지나지 않아 이번 실행은 건너뜁니다. 경과: ${elapsed}초"
+          fi
+
       - name: Setup Node.js
+        if: steps.interval.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install dependencies
+        if: steps.interval.outputs.run == 'true'
         run: npm install
 
       - name: Generate AI blog post
+        if: steps.interval.outputs.run == 'true'
         run: node scripts/generate-post.mjs
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-6.2-sol
           POST_AUTHOR: 주소월드
 
+      - name: Record successful generation time
+        if: steps.interval.outputs.run == 'true'
+        run: date +%s > .github/last-ai-blog-run.txt
+
       - name: Commit generated post and keyword status
+        if: steps.interval.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _posts/ keywords.json assets/img/posts/
+          git add _posts/ keywords.json assets/img/posts/ .github/last-ai-blog-run.txt
           if git diff --cached --quiet; then
             echo "커밋할 변경 사항이 없습니다."
             exit 1
@@ -46,6 +87,7 @@ jobs:
           git push origin master
 
       - name: Trigger GitHub Pages deployment
+        if: steps.interval.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
