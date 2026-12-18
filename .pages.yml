@@ -38,8 +38,6 @@ content:
       - name: date
         label: 게시일
         type: date
-        options:
-          time: true
 
       - name: last_modified_at
         label: 최종 수정일
