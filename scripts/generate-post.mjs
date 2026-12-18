@@ -333,7 +333,7 @@ Wide landscape composition, 3:2 aspect ratio.`,
 
   return {
     filename: imageFilename,
-    markdown: `![${keyword} 대표 이미지](/assets/img/posts/${imageFilename})`,
+    markdown: `![${keyword} 대표 이미지]({{ site.baseurl }}/assets/img/posts/${imageFilename})`,
   };
 }
 
