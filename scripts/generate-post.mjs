@@ -29,6 +29,25 @@ if (!selectedKeyword) {
 
 const keyword = selectedKeyword.keyword.trim();
 
+const SITE_INFO_PATH = path.join(process.cwd(), 'site-info.json');
+const siteInfo = JSON.parse(await fs.readFile(SITE_INFO_PATH, 'utf8'));
+const ownedWebsiteHosts = (siteInfo.websites || [])
+  .filter((site) => site.role === 'user_owned_site')
+  .map((site) => { try { return new URL(site.url).hostname.toLowerCase().replace(/^www\\./, ''); } catch { return null; } })
+  .filter(Boolean);
+
+function isOwnedWebsiteUrl(rawUrl) {
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase().replace(/^www\\./, '');
+    return ownedWebsiteHosts.some((domain) => host === domain || host.endsWith('.' + domain));
+  } catch { return false; }
+}
+
+const ownedWebsiteContext = (siteInfo.websites || [])
+  .filter((site) => site.use_when_relevant)
+  .map((site) => `- ${site.name}: ${site.url} | 관련 주제: ${(site.topics || []).join(', ')} | 설명: ${site.description}`)
+  .join('\\n');
+
 const supplementaryKeywords = (
   selectedKeyword.supplementary_keywords || []
 ).join(', ');
@@ -226,21 +245,22 @@ function isOfficialSourceUrl(rawUrl) {
 }
 
 function removeUnofficialLinks(markdown) {
+  // 등록된 자체 운영 사이트 링크는 유지하되 공식 출처로 취급하지 않는다.
   let cleaned = markdown;
 
   cleaned = cleaned.replace(
     /\[([^\]]+)\]\((https?:\/\/[^)\s]+)(?:\s+[^)]*)?\)/g,
-    (match, label, url) => isOfficialSourceUrl(url) ? match : label
+    (match, label, url) => (isOfficialSourceUrl(url) || isOwnedWebsiteUrl(url)) ? match : label
   );
 
   cleaned = cleaned.replace(
     /<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
-    (match, url, label) => isOfficialSourceUrl(url) ? match : label.replace(/<[^>]+>/g, '')
+    (match, url, label) => (isOfficialSourceUrl(url) || isOwnedWebsiteUrl(url)) ? match : label.replace(/<[^>]+>/g, '')
   );
 
   cleaned = cleaned.replace(
     /https?:\/\/[^\s<>)]+/g,
-    (url) => isOfficialSourceUrl(url) ? url : ''
+    (url) => (isOfficialSourceUrl(url) || isOwnedWebsiteUrl(url)) ? url : ''
   );
 
   return cleaned.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n');
@@ -267,6 +287,16 @@ ${prompt}
 보조 키워드: ${supplementaryKeywords || '메인 키워드와 관련된 검색어를 직접 선정'}
 작성일: ${today}
 작성 언어: 한국어
+
+사용자가 직접 운영한다고 등록한 사이트:
+${ownedWebsiteContext || '등록된 사이트 없음'}
+
+자체 사이트 활용 규칙:
+- 위 사이트는 글의 주제와 직접 관련 있을 때만 소개하고 링크하세요.
+- 자체 사이트 링크는 운영자 사이트 안내이며, 독립적인 제3자 출처나 정부·기관의 공식 근거가 아닙니다.
+- 모든 글에 링크를 강제로 넣지 말고, 관련성이 없으면 전혀 언급하지 마세요.
+- 사이트 기능·콘텐츠·운영 정책·합법성은 확인된 정보가 없으면 추측하지 마세요.
+- 사실 검증을 위한 외부 인용은 별도로 공식 1차 출처만 사용하세요.
 
 추가 작성 규칙:
 1. 위 마스터 프롬프트의 SEO, GEO, AEO 작성 지침을 준수하세요.
