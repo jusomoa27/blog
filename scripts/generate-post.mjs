@@ -295,7 +295,49 @@ async function savePost(content, title) {
 }
 
 // ─────────────────────────────────────────────
-// 11. 전체 실행
+// 11. 대표 이미지 자동 생성
+// ─────────────────────────────────────────────
+
+async function generateFeaturedImage(title, description) {
+  const imageDir = path.join(ROOT_DIR, 'assets', 'img', 'posts');
+  await fs.mkdir(imageDir, { recursive: true });
+
+  const imageSlug = createSlug(title);
+  const imageFilename = `${today}-${imageSlug}.webp`;
+  const imagePath = path.join(imageDir, imageFilename);
+
+  console.log('블로그 대표 이미지 생성 중...');
+
+  const result = await client.images.generate({
+    model: 'gpt-image-2.6-flare',
+    prompt: `Create a professional blog featured image about: ${keyword}.
+Context: ${description}
+Visual direction: editorial-quality, realistic and informative, clear central subject, balanced composition, polished lighting, visually engaging, suitable for a Korean informational blog.
+Do not include any text, letters, logos, watermarks, UI screenshots, or brand marks.
+Wide landscape composition, 3:2 aspect ratio.`,
+    size: '1536x1024',
+    quality: 'medium',
+    output_format: 'webp',
+  });
+
+  const imageBase64 = result.data?.[0]?.b64_json;
+
+  if (!imageBase64) {
+    throw new Error('이미지 생성 결과를 받지 못했습니다.');
+  }
+
+  await fs.writeFile(imagePath, Buffer.from(imageBase64, 'base64'));
+
+  console.log(`대표 이미지 저장 완료: assets/img/posts/${imageFilename}`);
+
+  return {
+    filename: imageFilename,
+    markdown: `![${keyword} 대표 이미지](/assets/img/posts/${imageFilename})`,
+  };
+}
+
+// ─────────────────────────────────────────────
+// 12. 전체 실행
 // ─────────────────────────────────────────────
 
 async function main() {
@@ -304,6 +346,13 @@ async function main() {
   const prompt = await loadPrompt();
   const generatedText = await generateArticle(prompt);
   const article = cleanResponse(generatedText);
+  const featuredImage = await generateFeaturedImage(
+    article.title,
+    article.description
+  );
+
+  article.body = `${featuredImage.markdown}\n\n${article.body}`;
+
   const postContent = createPost(article);
 
   await savePost(postContent, article.title);
