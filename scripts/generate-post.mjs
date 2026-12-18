@@ -35,13 +35,6 @@ const supplementaryKeywords = (
 
 console.log(`선택된 키워드: ${keyword}`);
 
-if (!apiKey) {
-  throw new Error('OPENAI_API_KEY가 설정되지 않았습니다.');
-}
-
-if (!keyword) {
-  throw new Error('POST_KEYWORD가 입력되지 않았습니다.');
-}
 
 // 사용할 모델은 GitHub Actions 변수 OPENAI_MODEL로 변경 가능
 const model = process.env.OPENAI_MODEL || 'gpt-4.1';
@@ -69,9 +62,6 @@ const today = new Intl.DateTimeFormat('en-CA', {
 const author = process.env.POST_AUTHOR || '주소월드';
 
 const categories = [selectedKeyword.category || '정보'];
-  .split(',')
-  .map((item) => item.trim())
-  .filter(Boolean);
 
 const tags = [
   keyword,
