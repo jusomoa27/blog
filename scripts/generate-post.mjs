@@ -68,7 +68,7 @@ const today = new Intl.DateTimeFormat('en-CA', {
 
 const author = process.env.POST_AUTHOR || '주소월드';
 
-const categories = (process.env.POST_CATEGORIES || '정보')
+const categories = [selectedKeyword.category || '정보'];
   .split(',')
   .map((item) => item.trim())
   .filter(Boolean);
@@ -318,6 +318,15 @@ async function main() {
 
   await savePost(postContent, article.title);
 
+  selectedKeyword.status = 'completed';
+
+  await fs.writeFile(
+    KEYWORDS_PATH,
+    JSON.stringify(keywordData, null, 2) + '\n',
+    'utf8'
+  );
+
+  console.log(`키워드 완료 처리: ${keyword}`);
   console.log('모든 작업이 정상적으로 완료되었습니다.');
 }
 
