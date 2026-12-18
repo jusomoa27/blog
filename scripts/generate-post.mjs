@@ -165,8 +165,25 @@ function yamlArray(values) {
 // 7. AI 응답에서 본문과 제목 추출
 // ─────────────────────────────────────────────
 
+function removeEmbeddedImages(markdown) {
+  let cleaned = markdown;
+
+  // 대표 이미지는 Front Matter의 image.path로만 출력합니다.
+  // AI가 본문에 Markdown/HTML 이미지나 figure를 생성해도 제거합니다.
+  cleaned = cleaned.replace(/!\[[^\]]*\]\([^)]*\)/g, '');
+  cleaned = cleaned.replace(/!\[[^\]]*\]\[[^\]]*\]/g, '');
+  cleaned = cleaned.replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/gi, '');
+  cleaned = cleaned.replace(/<figure\b[^>]*>(?=[\s\S]*?<img\b)[\s\S]*?<\/figure>/gi, '');
+  cleaned = cleaned.replace(/<img\b[^>]*>/gi, '');
+
+  return cleaned.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function cleanResponse(content) {
   let text = content.trim();
+
+  // 본문에 삽입된 이미지를 제거해 대표 이미지 한 장만 사용
+  text = removeEmbeddedImages(text);
 
   // Markdown 코드 펜스 제거
   text = text
