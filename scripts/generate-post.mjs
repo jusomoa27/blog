@@ -151,6 +151,9 @@ function cleanResponse(content) {
     }
   }
 
+  // 게시 전 허용 목록에 없는 비공식 외부 링크를 강제로 제거
+  text = removeUnofficialLinks(text);
+
   const heading = text.match(/^#\s+(.+)$/m);
 
   const title = heading
@@ -188,6 +191,61 @@ function cleanResponse(content) {
 }
 
 // ─────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// 공식 출처 도메인 필터
+// 허용 목록에 없는 외부 링크는 게시 전에 링크를 제거하고 문구만 남긴다.
+// ─────────────────────────────────────────────
+
+const OFFICIAL_SOURCE_DOMAINS = [
+  'korea.kr', 'gov.kr', 'law.go.kr', 'mois.go.kr', 'police.go.kr',
+  'boho.or.kr', 'kcopa.or.kr', 'koreafilm.or.kr',
+  'kbs.co.kr', 'sbs.co.kr', 'imbc.com',
+  'support.google.com', 'iana.org', 'europa.eu', 'who.int',
+];
+
+function isOfficialSourceUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    if (!['http:', 'https:'].includes(url.protocol)) return false;
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
+
+    if (
+      host === 'go.kr' || host.endsWith('.go.kr') ||
+      host === 'gov' || host.endsWith('.gov') ||
+      host.endsWith('.gov.uk') || host.endsWith('.gov.au') ||
+      host.endsWith('.gc.ca') || host.endsWith('.europa.eu') ||
+      host.endsWith('.int')
+    ) return true;
+
+    return OFFICIAL_SOURCE_DOMAINS.some(
+      (domain) => host === domain || host.endsWith('.' + domain)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function removeUnofficialLinks(markdown) {
+  let cleaned = markdown;
+
+  cleaned = cleaned.replace(
+    /\[([^\]]+)\]\((https?:\/\/[^)\s]+)(?:\s+[^)]*)?\)/g,
+    (match, label, url) => isOfficialSourceUrl(url) ? match : label
+  );
+
+  cleaned = cleaned.replace(
+    /<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+    (match, url, label) => isOfficialSourceUrl(url) ? match : label.replace(/<[^>]+>/g, '')
+  );
+
+  cleaned = cleaned.replace(
+    /https?:\/\/[^\s<>)]+/g,
+    (url) => isOfficialSourceUrl(url) ? url : ''
+  );
+
+  return cleaned.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n');
+}
+
 // 8. OpenAI API로 블로그 글 생성
 // ─────────────────────────────────────────────
 
