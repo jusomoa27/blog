@@ -87,6 +87,23 @@ const client = new OpenAI({
 const ROOT_DIR = process.cwd();
 const PROMPT_PATH = path.join(ROOT_DIR, 'prompts', 'seo-article.md');
 const POSTS_DIR = path.join(ROOT_DIR, '_posts');
+const BASEURL = '/blog';
+async function findRelatedPosts() {
+  const files = (await fs.readdir(POSTS_DIR)).filter((name) => name.endsWith('.md'));
+  const terms = new Set([keyword, ...supplementaryKeywords.split(','), ...categories].flatMap((v) => String(v).toLowerCase().split(/[^\\p{L}\\p{N}]+/u)).filter((v) => v.length >= 2));
+  const candidates = [];
+  for (const filename of files) {
+    const raw = await fs.readFile(path.join(POSTS_DIR, filename), 'utf8');
+    const fm = raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/); if (!fm) continue;
+    const front = fm[1]; const title = (front.match(/^title:\\s*[\"']?(.+?)[\"']?\\s*$/m) || [])[1]; if (!title) continue;
+    const getList = (key) => { const section = front.match(new RegExp('^' + key + ':\\\\s*\\\\n((?:\\\\s+-.*\\\\n?)*)', 'm')); return section ? [...section[1].matchAll(/^\\s+-\\s+[\"']?(.+?)[\"']?\\s*$/gm)].map((m) => m[1].toLowerCase()) : []; };
+    const tags = getList('tags'), cats = getList('categories');
+    const score = tags.reduce((n, tag) => n + (tag.split(/[^\\p{L}\\p{N}]+/u).some((w) => w.length >= 2 && terms.has(w)) ? 2 : 0), 0) + (cats.some((cat) => terms.has(cat)) ? 1 : 0);
+    if (score > 0) { const slug = filename.replace(/^\\d{4}-\\d{2}-\\d{2}-/, '').replace(/\\.md$/, ''); candidates.push({ title: title.replace(/^[\"']|[\"']$/g, ''), url: BASEURL + '/posts/' + slug + '/', score }); }
+  }
+  return candidates.sort((x, y) => y.score - x.score).slice(0, 3);
+}
+function appendRelatedLinks(markdown, posts) { if (!posts.length) return markdown; const links = posts.map((post) => '- [' + post.title + '](' + post.url + ')').join('\\n'); return markdown.trim() + '\\n\\n## 함께 읽으면 좋은 글\\n\\n' + links + '\\n'; }
 
 const today = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Seoul',
@@ -179,11 +196,18 @@ function removeEmbeddedImages(markdown) {
   return cleaned.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 }
 
+function removeAdminSeoSections(markdown) {
+  const pattern = /^#{1,3}\\s*(?:게시 관리자용 SEO 정보|SEO 메타 정보|SEO 정보|이미지 SEO 정보|관련 후속 콘텐츠 주제\\s*5개|내부 링크 전략)\\s*#*\\s*$/im;
+  const match = pattern.exec(markdown);
+  return match ? markdown.slice(0, match.index).trim() : markdown;
+}
+
 function cleanResponse(content) {
   let text = content.trim();
 
   // 본문에 삽입된 이미지를 제거해 대표 이미지 한 장만 사용
   text = removeEmbeddedImages(text);
+  text = removeAdminSeoSections(text);
 
   // Markdown 코드 펜스 제거
   text = text
@@ -300,7 +324,7 @@ function removeUnofficialLinks(markdown) {
 // 8. OpenAI API로 블로그 글 생성
 // ─────────────────────────────────────────────
 
-async function generateArticle(prompt) {
+async function generateArticle(prompt, relatedPosts) {
   console.log(`키워드: ${keyword}`);
   console.log(`모델: ${model}`);
   console.log('SEO 프롬프트를 OpenAI API로 전달합니다.');
@@ -322,6 +346,9 @@ ${prompt}
 사용자가 직접 운영한다고 등록한 사이트:
 ${ownedWebsiteContext || '등록된 사이트 없음'}
 
+현재 실제 발행된 내부링크 후보:
+${relatedPosts.length ? relatedPosts.map((post) => '- ' + post.title + ' | ' + post.url).join('\n') : '관련 게시글 없음'}
+
 자체 사이트 활용 규칙:
 - 위 사이트는 글의 주제와 직접 관련 있을 때만 소개하고 링크하세요.
 - 자체 사이트 링크는 운영자 사이트 안내이며, 독립적인 제3자 출처나 정부·기관의 공식 근거가 아닙니다.
@@ -339,7 +366,10 @@ ${ownedWebsiteContext || '등록된 사이트 없음'}
 7. 최종 결과는 게시 가능한 Markdown 본문으로 작성하세요.
 6. 첫 줄에는 글 제목을 H1 형식으로 작성하세요.
 7. 본문에는 적절한 H2, H3 제목과 목록을 활용하세요.
-8. 별도의 설명이나 작업 과정 없이 완성된 글만 출력하세요.
+8. 제공된 내부링크 후보 중 현재 문맥과 직접 관련 있는 기존 글만 자연스럽게 연결하세요. URL은 변경하거나 추측하지 마세요.
+9. 관련 후보가 없으면 링크를 억지로 넣지 마세요. 미발행 주제를 실제 링크처럼 제시하지 마세요.
+10. 후속 콘텐츠 주제 5개, SEO 메타 정보, 이미지 SEO 정보 등 관리자 전용 데이터는 게시용 본문에 출력하지 마세요.
+11. 별도의 설명이나 작업 과정 없이 완성된 게시용 글만 출력하세요.
 `;
 
   const response = await client.responses.create({
@@ -472,8 +502,11 @@ async function main() {
   console.log('AI 블로그 자동 생성 시작');
 
   const prompt = await loadPrompt();
-  const generatedText = await generateArticle(prompt);
+  const relatedPosts = await findRelatedPosts();
+  console.log('실제 발행된 관련 내부링크 후보: ' + relatedPosts.length + '개');
+  const generatedText = await generateArticle(prompt, relatedPosts);
   const article = cleanResponse(generatedText);
+  article.body = appendRelatedLinks(article.body, relatedPosts);
   const featuredImage = await generateFeaturedImage(
     article.title,
     article.description
