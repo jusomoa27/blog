@@ -2,15 +2,6 @@ name: AI Blog Post Generator
 
 on:
   workflow_dispatch:
-    inputs:
-      keyword:
-        description: '블로그 메인 키워드'
-        required: true
-        type: string
-      supplementary_keywords:
-        description: '보조 키워드 (쉼표로 구분)'
-        required: false
-        type: string
 
 permissions:
   contents: write
@@ -37,20 +28,17 @@ jobs:
         run: node scripts/generate-post.mjs
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          POST_KEYWORD: ${{ inputs.keyword }}
-          SUPPLEMENTARY_KEYWORDS: ${{ inputs.supplementary_keywords }}
           OPENAI_MODEL: gpt-6.2-sol
           POST_AUTHOR: 주소월드
-          POST_CATEGORIES: 정보
 
-      - name: Commit generated post
+      - name: Commit generated post and keyword status
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _posts/
+          git add _posts/ keywords.json
           if git diff --cached --quiet; then
-            echo "생성된 게시글이 없습니다."
+            echo "커밋할 변경 사항이 없습니다."
             exit 1
           fi
-          git commit -m "docs: add AI-generated blog post"
+          git commit -m "docs: generate AI blog post"
           git push origin master
