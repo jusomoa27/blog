@@ -70,7 +70,7 @@ console.log(`선택된 키워드: ${keyword}`);
 
 
 // 사용할 모델은 GitHub Actions 변수 OPENAI_MODEL로 변경 가능
-const model = process.env.OPENAI_MODEL || 'gpt-4.1';
+const model = process.env.OPENAI_MODEL || 'gpt-6.2-sol';
 
 // ─────────────────────────────────────────────
 // 2. OpenAI 클라이언트
