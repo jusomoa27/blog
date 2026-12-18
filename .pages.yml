@@ -73,6 +73,7 @@ content:
       - name: comments
         label: 댓글 허용
         type: boolean
+        default: true
 
       - name: math
         label: 수식 사용
