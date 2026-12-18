@@ -19,12 +19,26 @@ const keywordData = JSON.parse(
   await fs.readFile(KEYWORDS_PATH, 'utf8')
 );
 
-const selectedKeyword = keywordData.keywords.find(
-  (item) => item.status === 'pending'
+// keywords.json은 배열 형식과 { "keywords": [...] } 형식을 모두 지원합니다.
+const keywordList = Array.isArray(keywordData)
+  ? keywordData
+  : keywordData.keywords;
+
+if (!Array.isArray(keywordList)) {
+  throw new Error('keywords.json은 JSON 배열 또는 { "keywords": [] } 형식이어야 합니다.');
+}
+
+// status가 없거나 pending인 첫 번째 항목을 선택합니다.
+const selectedKeyword = keywordList.find(
+  (item) => item.status === 'pending' || !item.status
 );
 
 if (!selectedKeyword) {
-  throw new Error('생성할 pending 키워드가 없습니다.');
+  throw new Error('생성할 키워드가 없습니다. 모든 키워드가 completed 상태인지 확인하세요.');
+}
+
+if (!selectedKeyword.keyword || typeof selectedKeyword.keyword !== 'string') {
+  throw new Error('선택된 키워드에 keyword 문자열이 없습니다.');
 }
 
 const keyword = selectedKeyword.keyword.trim();
@@ -362,7 +376,10 @@ async function savePost(content, title) {
     recursive: true,
   });
 
-  const slug = createSlug(title);
+  // keywords.json에 지정된 slug를 우선 사용해 파일명과 URL을 일정하게 유지합니다.
+  const slug = selectedKeyword.slug
+    ? createSlug(selectedKeyword.slug)
+    : createSlug(title);
   const filename = `${today}-${slug}.md`;
   const filePath = path.join(POSTS_DIR, filename);
 
