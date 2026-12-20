@@ -91,7 +91,7 @@ theme_mode: # [light | dark]
 cdn: # 로컬 이미지 경로 사용
 
 # the avatar on sidebar, support local or CORS resources
-avatar: # 프로필 이미지 파일을 추가하기 전까지 비활성화
+avatar: /blog/assets/img/avatar.png
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
