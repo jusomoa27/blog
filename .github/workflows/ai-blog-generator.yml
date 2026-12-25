@@ -2,8 +2,8 @@ name: AI Blog Post Generator
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 * * * *' # 매시간 확인하고 23시간 1분 경과 시 실행
+schedule:
+  - cron: '...'
 
 concurrency:
   group: ai-blog-generator
